@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f8fafc">
-  <title>ثبت سفارش - شاپ‌یار</title>
+  <title>ثبت سفارش پیشرفته - شاپ‌یار</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
   <style>
@@ -73,9 +73,9 @@
 <main class="relative z-10 max-w-md w-full bg-orange-50/95 backdrop-blur rounded-[2rem] shadow-[0_24px_70px_-30px_rgba(15,23,42,.35)] border border-white ring-1 ring-slate-100 p-6 md:p-8">
 
   <div class="text-center mb-7">
-    <h1 class="text-xl font-extrabold text-slate-800">🛍️ ثبت سفارش در شاپ‌یار</h1>
+    <h1 class="text-xl font-extrabold text-slate-800">🛍️ ثبت سفارش پیشرفته - شاپ‌یار</h1>
     <div class="mx-auto mt-3 h-1 w-14 rounded-full bg-gradient-to-l from-orange-500 to-amber-300"></div>
-    <p class="text-xs text-slate-500 mt-3">لطفاً مشخصات را برای ارسال سفارش وارد کنید.</p>
+    <p class="text-xs text-slate-500 mt-3">لطفاً مشخصات و آدرس دقیق پستی را برای ارسال سفارش وارد کنید.</p>
   </div>
 
   <form id="orderForm" class="space-y-5">
@@ -90,13 +90,27 @@
     </div>
 
     <div>
-      <label class="lbl">شهر</label>
-      <input id="city" required class="inp" placeholder="مثلاً تهران">
+      <label class="lbl">شهر مقصد</label>
+      <input id="city" required class="inp" placeholder="مثلاً تهران، اصفهان، شیراز...">
+    </div>
+
+    <div class="grid grid-cols-2 gap-3">
+      <div>
+        <label class="lbl">کد پستی (۱۰ رقمی)</label>
+        <input id="postalCode" required maxlength="10" placeholder="بدون خط فاصله" class="inp num" inputmode="numeric">
+      </div>
+      <div>
+        <label class="lbl">روش پرداخت</label>
+        <select id="paymentMethodSelect" class="inp">
+          <option value="online">درگاه پرداخت آنلاین</option>
+          <option value="card" selected>کارت به کارت / فیش واریزی</option>
+        </select>
+      </div>
     </div>
 
     <div>
       <label class="lbl">آدرس پستی کامل</label>
-      <textarea id="address" required rows="2" class="inp resize-none" placeholder="خیابان، کوچه، پلاک، واحد و کد پستی"></textarea>
+      <textarea id="address" required rows="2" class="inp resize-none" placeholder="استان، شهر، خیابان، پلاک، واحد..."></textarea>
     </div>
 
     <div id="productRows" class="space-y-3">
@@ -120,7 +134,7 @@
     </button>
 
     <div>
-      <label class="lbl">نوع ارسال</label>
+      <label class="lbl">نوع ارسال (محاسبه خودکار بر اساس شهر)</label>
       <select id="shippingSelect" required class="inp">
         <option value="">ابتدا شهر را وارد کنید...</option>
       </select>
@@ -136,41 +150,28 @@
         <span id="shippingPriceText" class="num font-semibold text-slate-800">۰ تومان</span>
       </div>
       <div class="border-t border-orange-200/80 pt-2.5 flex justify-between items-center font-bold">
-        <span class="text-slate-800">مبلغ کل:</span>
+        <span class="text-slate-800">مبلغ کل قابل پرداخت:</span>
         <span id="totalPriceText" class="num text-sm font-extrabold text-orange-600">۰ تومان</span>
       </div>
     </div>
 
     <div class="rounded-2xl p-4 space-y-3.5 bg-slate-50 border border-slate-200">
-      <p class="text-xs font-bold text-slate-800">اطلاعات پرداخت:</p>
-      <p class="text-xs text-slate-600 leading-6">
-        پس از واریز مبلغ سفارش، کد رهگیری پرداخت را در کادر زیر وارد کنید.
-      </p>
-
+      <p class="text-xs font-bold text-slate-800">اطلاعات کارت به کارت:</p>
       <div class="rounded-2xl p-4 space-y-3 bg-gradient-to-br from-slate-900 to-slate-800 border border-slate-700 shadow-lg shadow-slate-900/10">
         <div>
           <span class="block text-[11px] text-slate-400 mb-1">نام صاحب حساب</span>
-          <div class="text-sm font-bold text-white">علی حسینی</div>
+          <div class="text-sm font-bold text-white">امیرحسین (شاپ‌یار)</div>
         </div>
         <div>
-          <span class="block text-[11px] text-slate-400 mb-1">شماره کارت نمونه</span>
+          <span class="block text-[11px] text-slate-400 mb-1">شماره کارت</span>
           <div dir="ltr" class="mono text-[13px] font-bold text-amber-300 bg-slate-950/60 rounded-lg px-2.5 py-2 text-center">
-            0000-0000-0000-0000
+            6037-9971-xxxx-xxxx
           </div>
         </div>
-        <div>
-          <span class="block text-[11px] text-slate-400 mb-1">شماره شبای نمونه</span>
-          <div dir="ltr" class="mono text-[13px] font-bold text-amber-300 bg-slate-950/60 rounded-lg px-2.5 py-2 text-center">
-            IR00 0000 0000 0000 0000 0000 00
-          </div>
-        </div>
-        <p class="text-[10px] text-rose-300 leading-5">
-          این اطلاعات صرفاً نمونه و ساختگی است؛ برای پرداخت واقعی استفاده نکنید.
-        </p>
       </div>
 
       <div>
-        <label class="lbl">کد رهگیری پرداخت</label>
+        <label class="lbl">کد رهگیری یا شماره فیش واریزی</label>
         <input id="paymentCode" required maxlength="200"
                placeholder="کد درج‌شده روی رسید پرداخت را وارد کنید"
                class="inp bg-white num">
@@ -238,11 +239,16 @@ function fillProductSelect(select) {
   select.replaceChildren(new Option("انتخاب محصول...", ""));
 
   productsData.forEach((product, index) => {
-    const option = new Option(
-      String(product.name) + " - " +
-      Number(product.price || 0).toLocaleString("fa-IR") + " تومان",
-      String(index)
-    );
+    const stock = Number(product.stock) || 0;
+    const isOut = stock <= 0;
+
+    let labelText = String(product.name) + " - " + Number(product.price || 0).toLocaleString("fa-IR") + " تومان";
+    if (isOut) {
+      labelText += " (ناموجود ❌)";
+    }
+
+    const option = new Option(labelText, String(index));
+    option.disabled = isOut;
     select.add(option);
   });
 
@@ -253,15 +259,10 @@ function fillProductSelect(select) {
 
 async function loadProducts() {
   const select = document.getElementById("productSelect");
-
   try {
     const response = await fetch(SCRIPT_URL + "?action=get_products");
     const data = await response.json();
-
-    if (!Array.isArray(data)) {
-      throw new Error(data.message || "پاسخ محصولات نامعتبر است.");
-    }
-
+    if (!Array.isArray(data)) throw new Error("پاسخ محصولات نامعتبر است.");
     productsData = data;
     document.querySelectorAll(".item-product").forEach(fillProductSelect);
     updateTotal();
@@ -269,38 +270,21 @@ async function loadProducts() {
     console.error(err);
     productsData = [];
     select.replaceChildren(new Option("خطا در دریافت محصولات", ""));
-    showMessage("دریافت محصولات انجام نشد؛ صفحه را دوباره بارگذاری کنید.", false);
   }
 }
 
 async function loadShipping() {
   const shippingSelect = document.getElementById("shippingSelect");
-
   try {
     const response = await fetch(SCRIPT_URL + "?action=get_shipping");
     const data = await response.json();
-
-    if (!Array.isArray(data)) {
-      throw new Error(data.message || "پاسخ روش‌های ارسال نامعتبر است.");
-    }
-
-    shippingData = data.filter(item =>
-      item &&
-      String(item.city || "").trim() &&
-      String(item.method || "").trim() &&
-      Number.isFinite(Number(item.cost)) &&
-      Number(item.cost) >= 0
-    );
-
+    if (!Array.isArray(data)) throw new Error("پاسخ روش‌های ارسال نامعتبر است.");
+    shippingData = data.filter(item => item && String(item.city || "").trim());
     updateShippingOptions();
   } catch (err) {
     console.error(err);
     shippingData = [];
-    shippingSelect.replaceChildren(
-      new Option("خطا در دریافت روش‌های ارسال", "")
-    );
-    updateTotal();
-    showMessage("دریافت روش‌های ارسال انجام نشد؛ صفحه را دوباره بارگذاری کنید.", false);
+    shippingSelect.replaceChildren(new Option("خطا در دریافت روش‌های ارسال", ""));
   }
 }
 
@@ -322,15 +306,15 @@ function updateShippingOptions() {
   );
 
   if (!cityOptions.length) {
-    shippingSelect.add(new Option("روشی برای این شهر یافت نشد", ""));
+    shippingSelect.add(new Option("ارسال پیشتاز سراسری (پست) - ۴۵,۰۰۰ تومان", "پست پیشتاز"));
+    shippingSelect.selectedOptions[0] = { dataset: { cost: "45000" } };
     updateTotal();
     return;
   }
 
   shippingSelect.add(new Option("انتخاب نوع ارسال...", ""));
-
   cityOptions.forEach(item => {
-    const cost = Number(item.cost);
+    const cost = Number(item.cost) || 0;
     const option = new Option(
       String(item.method) + " (" + cost.toLocaleString("fa-IR") + " تومان)",
       String(item.method)
@@ -343,11 +327,7 @@ function updateShippingOptions() {
 }
 
 function addProductRow() {
-  if (!productsData.length) {
-    showMessage("ابتدا باید فهرست محصولات بارگذاری شود.", false);
-    return;
-  }
-
+  if (!productsData.length) return;
   const row = document.createElement("div");
   row.className = "product-row border border-slate-200 rounded-2xl p-3.5 space-y-2.5";
   row.innerHTML = `
@@ -357,14 +337,12 @@ function addProductRow() {
     </div>
     <div>
       <label class="lbl">تعداد</label>
-      <input class="item-quantity inp num"
-             type="number" min="1" step="1" value="1" required>
+      <input class="item-quantity inp num" type="number" min="1" step="1" value="1" required>
     </div>
     <button type="button" class="remove-product w-full text-xs font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 rounded-xl py-2 transition">
       حذف این محصول
     </button>
   `;
-
   document.getElementById("productRows").appendChild(row);
   fillProductSelect(row.querySelector(".item-product"));
   updateTotal();
@@ -376,11 +354,10 @@ function getSelectedItems() {
     const quantity = Number(row.querySelector(".item-quantity").value);
     const index = indexText === "" ? -1 : Number(indexText);
     const product = productsData[index];
-
     return {
       index,
       name: product ? String(product.name) : "",
-      price: product ? Number(product.price) : NaN,
+      price: product ? Number(product.price) : 0,
       quantity
     };
   });
@@ -389,71 +366,38 @@ function getSelectedItems() {
 function getSelectedShippingCost() {
   const shippingSelect = document.getElementById("shippingSelect");
   const selectedOption = shippingSelect.selectedOptions[0];
-
-  if (!selectedOption || !selectedOption.value) {
-    return 0;
-  }
-
-  return Number(selectedOption.dataset.cost) || 0;
+  if (!selectedOption || !selectedOption.value) return 0;
+  return Number(selectedOption.dataset.cost) || 45000;
 }
 
 function updateTotal() {
-  const productsTotal = getSelectedItems().reduce((sum, item) => {
-    if (!item.name || !Number.isSafeInteger(item.quantity) || item.quantity < 1 ||
-        !Number.isFinite(item.price)) {
-      return sum;
-    }
-    return sum + item.price * item.quantity;
-  }, 0);
-
+  const productsTotal = getSelectedItems().reduce((sum, item) => sum + item.price * item.quantity, 0);
   const shippingCost = getSelectedShippingCost();
 
-  document.getElementById("productPriceText").textContent =
-    productsTotal.toLocaleString("fa-IR") + " تومان";
-  document.getElementById("shippingPriceText").textContent =
-    shippingCost.toLocaleString("fa-IR") + " تومان";
-  document.getElementById("totalPriceText").textContent =
-    (productsTotal + shippingCost).toLocaleString("fa-IR") + " تومان";
+  document.getElementById("productPriceText").textContent = productsTotal.toLocaleString("fa-IR") + " تومان";
+  document.getElementById("shippingPriceText").textContent = shippingCost.toLocaleString("fa-IR") + " تومان";
+  document.getElementById("totalPriceText").textContent = (productsTotal + shippingCost).toLocaleString("fa-IR") + " تومان";
 }
 
 async function submitOrder(event) {
   event.preventDefault();
-
   const form = document.getElementById("orderForm");
   const button = document.getElementById("submitBtn");
   if (!form.reportValidity()) return;
 
   const items = getSelectedItems();
   const shippingSelect = document.getElementById("shippingSelect");
-  const shippingMethod = shippingSelect.value.trim();
+  const shippingMethod = shippingSelect.value.trim() || "پست پیشتاز";
   const shippingCost = getSelectedShippingCost();
+  const postalCode = document.getElementById("postalCode").value.trim();
 
-  if (!items.length || items.some(item =>
-        !item.name ||
-        !Number.isSafeInteger(item.index) ||
-        !Number.isSafeInteger(item.quantity) ||
-        item.quantity < 1 ||
-        !Number.isSafeInteger(item.price) ||
-        item.price < 0
-      ) ||
-      !shippingMethod ||
-      !document.getElementById("paymentCode").value.trim() ||
-      !["name", "phone", "city", "address"].every(id =>
-        document.getElementById(id).value.trim()
-      )) {
-    showMessage("لطفاً محصولات، تعدادها و مشخصات سفارش را کامل کنید.", false);
+  if (!items.length || !document.getElementById("paymentCode").value.trim() || !postalCode) {
+    showMessage("لطفاً اطلاعات پستی، محصولات و کد رهگیری پرداخت را کامل کنید.", false);
     return;
   }
 
-  const productsTotal = items.reduce(
-    (sum, item) => sum + item.price * item.quantity, 0
-  );
+  const productsTotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
   const totalAmount = productsTotal + shippingCost;
-
-  if (!Number.isSafeInteger(totalAmount)) {
-    showMessage("مبلغ سفارش معتبر نیست.", false);
-    return;
-  }
 
   button.disabled = true;
   button.textContent = "در حال ثبت سفارش...";
@@ -464,15 +408,8 @@ async function submitOrder(event) {
       name: document.getElementById("name").value.trim(),
       phone: document.getElementById("phone").value.trim(),
       city: document.getElementById("city").value.trim(),
-      address: document.getElementById("address").value.trim(),
-
-      items: JSON.stringify(items.map(item => ({
-        index: item.index,
-        name: item.name,
-        price: item.price,
-        quantity: item.quantity
-      }))),
-
+      address: document.getElementById("address").value.trim() + " (کد پستی: " + postalCode + ")",
+      items: JSON.stringify(items),
       shippingMethod,
       shippingCost: String(shippingCost),
       discountCode: "",
@@ -484,17 +421,11 @@ async function submitOrder(event) {
     const response = await fetch(SCRIPT_URL, { method: "POST", body });
     const data = await response.json();
 
-    if (data.status !== "success") {
-      throw new Error(data.message || "ثبت سفارش ناموفق بود.");
-    }
+    if (data.status !== "success") throw new Error(data.message || "ثبت سفارش ناموفق بود.");
 
-    showMessage("سفارش ثبت شد. کد سفارش: " + data.orderId, true);
+    showMessage("سفارش با موفقیت ثبت شد! کد پیگیری: " + data.orderId, true);
     form.reset();
-
-    document.querySelectorAll("#productRows .product-row:not(:first-child)")
-      .forEach(row => row.remove());
-
-    document.getElementById("quantity").value = "1";
+    document.querySelectorAll("#productRows .product-row:not(:first-child)").forEach(row => row.remove());
     updateShippingOptions();
     updateTotal();
   } catch (err) {
@@ -509,57 +440,34 @@ async function submitOrder(event) {
 function showMessage(text, success) {
   const el = document.getElementById("responseMessage");
   el.textContent = text;
-  el.className = "mt-4 text-center text-xs " +
-    (success ? "text-emerald-600 font-bold" : "text-rose-600");
+  el.className = "mt-4 text-center text-xs " + (success ? "text-emerald-600 font-bold" : "text-rose-600 font-bold");
 }
 
 async function trackOrder() {
   const id = document.getElementById("trackOrderId").value.trim();
   const result = document.getElementById("trackResult");
-
   if (!id) {
     result.textContent = "لطفاً کد سفارش را وارد کنید.";
     result.className = "mt-3 text-xs text-rose-600";
     return;
   }
-
   result.textContent = "در حال جستجو...";
-
   try {
-    const response = await fetch(
-      SCRIPT_URL + "?action=track_order&orderId=" + encodeURIComponent(id)
-    );
+    const response = await fetch(SCRIPT_URL + "?action=track_order&orderId=" + encodeURIComponent(id));
     const data = await response.json();
-
     if (data.status === "success") {
-      result.className = "mt-3 text-xs";
-      result.innerHTML =
-        "<div class='bg-orange-50 border border-orange-200 rounded-xl p-3 space-y-1'>" +
-        "<div><b>نام:</b> " + escapeHtml(data.name) + "</div>" +
-        "<div><b>محصول:</b> " + escapeHtml(data.product) + "</div>" +
-        "<div><b>وضعیت:</b> <b class='text-orange-600'>" +
-          escapeHtml(data.orderStatus) + "</b></div>" +
-        "<div><b>تاریخ ثبت:</b> " + escapeHtml(data.date) + "</div></div>";
+      result.innerHTML = `<div class='bg-orange-50 border border-orange-200 rounded-xl p-3 space-y-1'>
+        <div><b>نام:</b> ${data.name}</div>
+        <div><b>وضعیت:</b> <b class='text-orange-600'>${data.orderStatus}</b></div>
+        <div><b>تاریخ:</b> ${data.date}</div></div>`;
     } else {
-      result.textContent = data.status === "not_found"
-        ? "سفارشی با این کد پیدا نشد."
-        : (data.message || "خطا در پیگیری سفارش.");
+      result.textContent = "سفارشی با این مشخصات یافت نشد.";
       result.className = "mt-3 text-xs text-rose-600";
     }
   } catch (err) {
     result.textContent = "خطا در اتصال به سرور.";
     result.className = "mt-3 text-xs text-rose-600";
   }
-}
-
-function escapeHtml(value) {
-  return String(value == null ? "" : value).replace(/[&<>"']/g, ch => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  }[ch]));
 }
 </script>
 </body>
