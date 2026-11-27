@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fffaf3">
+  <meta name="description" content="شاپ‌یار؛ راهی ساده برای دریافت و مدیریت سفارش‌های پیج شما.">
+  <title>شاپ‌یار | مدیریت سفارش‌های پیج</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --orange: #f47735;
+      --orange-dark: #df6022;
+      --navy: #17243a;
+      --cream: #fffaf3;
+      --muted: #697386;
+      --line: #eee8df;
+      --white: #fff;
+      --shadow: 0 20px 60px rgba(23, 36, 58, .09);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: "Vazirmatn", Tahoma, sans-serif;
+      color: var(--navy);
+      background: var(--cream);
+      line-height: 1.8;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 250, 243, .91);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(238, 232, 223, .8);
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 22px;
+      font-weight: 900;
+    }
+
+    .brand-icon {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      color: white;
+      background: var(--orange);
+      box-shadow: 0 8px 20px rgba(244, 119, 53, .24);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      color: #586276;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover { color: var(--orange-dark); }
+
+    .button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      border: 0;
+      border-radius: 14px;
+      padding: 12px 20px;
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s, background .2s;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(23, 36, 58, .12);
+    }
+
+    .button-primary {
+      color: var(--white);
+      background: var(--orange);
+    }
+
+    .button-primary:hover { background: var(--orange-dark); }
+
+    .button-light {
+      color: var(--navy);
+      background: var(--white);
+      border: 1px solid var(--line);
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 1px solid var(--line);
+      background: white;
+      color: var(--navy);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font: inherit;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 82px 0 76px;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: rgba(244, 119, 53, .09);
+      left: -170px;
+      top: -140px;
+      filter: blur(2px);
+    }
+
+    .hero-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.04fr .96fr;
+      align-items: center;
+      gap: 56px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--orange-dark);
+      background: #fff0e6;
+      border: 1px solid #ffdfca;
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    h1 {
+      margin: 20px 0 16px;
+      font-size: clamp(36px, 5vw, 58px);
+      line-height: 1.35;
+      letter-spacing: -1.8px;
+    }
+
+    h1 span { color: var(--orange); }
+
+    .hero-copy {
+      max-width: 590px;
+      color: var(--muted);
+      font-size: 17px;
+      margin: 0 0 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .mini-note {
+      margin-top: 17px;
+      color: #8a91a0;
+      font-size: 12px;
+    }
+
+    .visual {
+      min-height: 430px;
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+
+    .glow {
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ffe0ca, #fff1e4);
+    }
+
+    .phone {
+      position: relative;
+      z-index: 1;
+      width: 245px;
+      padding: 12px;
+      border-radius: 34px;
+      background: #202b3d;
+      box-shadow: 0 30px 70px rgba(23, 36, 58, .24);
+      transform: rotate(-4deg);
+    }
+
+    .phone-screen {
+      min-height: 420px;
+      padding: 18px 15px;
+      background: #fff;
+      border-radius: 25px;
+    }
+
+    .phone-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 19px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .phone-brand {
+      color: var(--navy);
+      font-size: 15px;
+      font-weight: 900;
+    }
+
+    .form-title {
+      font-size: 19px;
+      font-weight: 900;
+      margin: 8px 0 3px;
+    }
+
+    .form-subtitle {
+      color: var(--muted);
+      font-size: 11px;
+      margin-bottom: 16px;
+    }
+
+    .fake-field {
+      margin-bottom: 10px;
+      padding: 9px 10px;
+      border: 1px solid #e9edf2;
+      border-radius: 10px;
+      color: #98a1ae;
+      font-size: 10px;
+    }
+
+    .fake-submit {
+      margin-top: 14px;
+      text-align: center;
+      color: white;
+      background: var(--orange);
+      border-radius: 10px;
+      padding: 9px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .floating-card {
+      position: absolute;
+      z-index: 2;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .floating-card strong {
+      display: block;
+      font-size: 13px;
+    }
+
+    .floating-card small {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .float-one { top: 54px; right: 4px; }
+    .float-two { bottom: 45px; left: 0; }
+
+    .section { padding: 78px 0; }
+
+    .section-white { background: white; }
+
+    .section-heading {
+      max-width: 650px;
+      margin: 0 auto 38px;
+      text-align: center;
+    }
+
+    .section-heading h2 {
+      margin: 0 0 10px;
+      font-size: clamp(27px, 4vw, 38px);
+      line-height: 1.45;
+    }
+
+    .section-heading p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .feature-card {
+      padding: 25px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: #fff;
+      box-shadow: 0 10px 30px rgba(23, 36, 58, .035);
+    }
+
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 15px;
+      color: var(--orange-dark);
+      background: #fff0e6;
+      font-size: 22px;
+      margin-bottom: 14px;
+    }
+
+    .feature-card h3 {
+      font-size: 17px;
+      margin: 0 0 7px;
+    }
+
+    .feature-card p {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      counter-reset: step;
+    }
+
+    .step {
+      position: relative;
+      padding: 23px 22px;
+      border-radius: 20px;
+      background: var(--cream);
+      border: 1px solid var(--line);
+    }
+
+    .step-number {
+      display: inline-grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
+      color: white;
+      background: var(--navy);
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+
+    .step h3 { margin: 0 0 6px; font-size: 16px; }
+    .step p { color: var(--muted); font-size: 13px; margin: 0; }
+
+    .faq {
+      max-width: 800px;
+      margin: auto;
+      display: grid;
+      gap: 12px;
+    }
+
+    details {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 17px 20px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    details p {
+      color: var(--muted);
+      margin: 12px 0 0;
+      font-size: 14px;
+    }
+
+    .cta-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      padding: 34px;
+      border-radius: 28px;
+      color: white;
+      background: var(--navy);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .cta-box::after {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: rgba(244, 119, 53, .2);
+      left: -80px;
+      top: -130px;
+    }
+
+    .cta-box > * { position: relative; z-index: 1; }
+
+    .cta-box h2 { margin: 0 0 6px; font-size: 27px; }
+    .cta-box p { margin: 0; color: #c7cfdb; }
+
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .footer {
+      padding: 28px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      border-top: 1px solid var(--line);
+      padding-top: 22px;
+    }
+
+    .footer-links { display: flex; gap: 17px; }
+    .footer-links a:hover { color: var(--orange-dark); }
+
+    @media (max-width: 800px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 15px; }
+      .hero { padding-top: 54px; }
+      .visual { min-height: 400px; }
+      .features, .steps { grid-template-columns: 1fr; }
+      .cta-box { align-items: flex-start; flex-direction: column; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 76px;
+        right: 20px;
+        left: 20px;
+        padding: 16px;
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        box-shadow: var(--shadow);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+      }
+      .nav-links.open { display: flex; }
+      .menu-toggle { display: inline-block; }
+      .nav > .button { display: none; }
+    }
+
+    @media (max-width: 520px) {
+      .container { width: min(100% - 28px, 1120px); }
+      .hero-actions .button { width: 100%; }
+      .floating-card { padding: 11px 12px; }
+      .float-one { right: -3px; }
+      .float-two { left: -2px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+      .cta-actions, .cta-actions .button { width: 100%; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#" aria-label="شاپ‌یار">
+        <span class="brand-icon">✓</span>
+        <span>شاپ‌یار</span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو" aria-expanded="false">☰</button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#features">امکانات</a>
+        <a href="#how">نحوه شروع</a>
+        <a href="#faq">سوالات متداول</a>
+        <a href="#contact">ارتباط با ما</a>
+      </nav>
+
+      <a class="button button-primary" href="https://wa.me/989025453184" target="_blank" rel="noopener">
+        پیام در واتساپ
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">✦ سفارش‌های پیج، مرتب‌تر از همیشه</span>
+          <h1>سفارش‌های پیجت رو<br><span>ساده‌تر مدیریت کن</span></h1>
+          <p class="hero-copy">
+            شاپ‌یار کمک می‌کند مشتری اطلاعات سفارش را از طریق فرم ثبت کند
+            و شما سفارش‌ها را در پنل مدیریت پیگیری کنید.
+          </p>
+
+          <div class="hero-actions">
+            <a class="button button-primary" href="https://wa.me/989025453184" target="_blank" rel="noopener">
+              برای سفارش پیام بده
+            </a>
+            <a class="button button-light" href="https://shopyar-official.github.io/shopyar/" target="_blank" rel="noopener">
+              دیدن نمونه فرم
+            </a>
+          </div>
+          <div class="mini-note">نمونهٔ فرم برای مشاهده است؛ برای راه‌اندازی متناسب با پیج خودت پیام بده.</div>
+        </div>
+
+        <div class="visual" aria-label="پیش‌نمایش فرم سفارش">
+          <div class="glow"></div>
+          <div class="floating-card float-one">
+            <strong>ثبت اطلاعات سفارش</strong>
+            <small>فرم ساده برای مشتری</small>
+          </div>
+
+          <div class="phone">
+            <div class="phone-screen">
+              <div class="phone-top">
+                <span>۹:۴۱</span>
+                <span>● ● ●</span>
+              </div>
+              <div class="phone-brand">شاپ‌یار</div>
+              <div class="form-title">ثبت سفارش</div>
+              <div class="form-subtitle">لطفاً اطلاعات سفارش را وارد کنید</div>
+              <div class="fake-field">نام و نام خانوادگی</div>
+              <div class="fake-field">شماره موبایل</div>
+              <div class="fake-field">شهر</div>
+              <div class="fake-field">آدرس پستی</div>
+              <div class="fake-field">محصول موردنظر</div>
+              <div class="fake-submit">ثبت سفارش</div>
+            </div>
+          </div>
+
+          <div class="floating-card float-two">
+            <strong>پیگیری منظم‌تر</strong>
+            <small>اطلاعات در پنل مدیریت</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-white" id="features">
+      <div class="container">
+        <div class="section-heading">
+          <h2>یک مسیر مرتب برای سفارش‌ها</h2>
+          <p>فرم سفارش و پنل مدیریت کمک می‌کنند اطلاعات مشتری‌ها را منظم‌تر دریافت و بررسی کنید.</p>
+        </div>
+
+        <div class="features">
+          <article class="feature-card">
+            <div class="feature-icon">📝</div>
+            <h3>فرم اختصاصی سفارش</h3>
+            <p>مشتری اطلاعات لازم برای سفارش را در فرم وارد می‌کند و برای ثبت سفارش پیام می‌دهد.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">📋</div>
+            <h3>مدیریت سفارش‌ها</h3>
+            <p>اطلاعات سفارش‌ها را در پنل مدیریت مشاهده و پیگیری کنید.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">🔎</div>
+            <h3>پیگیری راحت‌تر</h3>
+            <p>جزئیات ثبت‌شده را یک‌جا ببینید تا بررسی سفارش‌ها ساده‌تر شود.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="container">
+        <div class="section-heading">
+          <h2>شروع همکاری در چند قدم</h2>
+          <p>برای دریافت اطلاعات و هماهنگی راه‌اندازی، از طریق یکی از راه‌های ارتباطی پیام بده.</p>
+        </div>
+
+        <div class="steps">
+          <article class="step">
+            <span class="step-number">۱</span>
+            <h3>پیام بده</h3>
+            <p>از طریق واتساپ یا اینستاگرام با شاپ‌یار ارتباط بگیر.</p>
+          </article>
+          <article class="step">
+            <span class="step-number">۲</span>
+            <h3>نیازت را بگو</h3>
+            <p>نوع محصولات و اطلاعاتی را که می‌خواهی از مشتری بگیری توضیح بده.</p>
+          </article>
+          <article class="step">
+            <span class="step-number">۳</span>
+            <h3>نمونه را بررسی کن</h3>
+            <p>نمونه فرم را ببین و برای جزئیات و راه‌اندازی هماهنگ کن.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-white" id="faq">
+      <div class="container">
+        <div class="section-heading">
+          <h2>سوالات متداول</h2>
+        </div>
+
+        <div class="faq">
+          <details>
+            <summary>چطور برای راه‌اندازی سفارش بدهم؟</summary>
+            <p>روی دکمهٔ واتساپ یا اینستاگرام بزن و پیام بده تا دربارهٔ نیاز پیجت هماهنگ کنیم.</p>
+          </details>
+          <details>
+            <summary>نمونه فرم را از کجا ببینم؟</summary>
+            <p>از دکمهٔ «دیدن نمونه فرم» در همین صفحه استفاده کن. این لینک برای مشاهدهٔ نمونه است.</p>
+          </details>
+          <details>
+            <summary>آیا فرم برای پیج من قابل تنظیم است؟</summary>
+            <p>برای بررسی جزئیات و نیازهای پیجت، از طریق واتساپ یا اینستاگرام پیام بده.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="cta-box">
+          <div>
+            <h2>می‌خوای سفارش‌های پیجت مرتب‌تر بشن؟</h2>
+            <p>برای دریافت اطلاعات و ثبت سفارش، همین حالا پیام بده.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="button button-primary" href="https://wa.me/989025453184" target="_blank" rel="noopener">
+              پیام در واتساپ
+            </a>
+            <a class="button button-light" href="https://www.instagram.com/shopyar.io/" target="_blank" rel="noopener">
+              پیام در اینستاگرام
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© شاپ‌یار — همراه مدیریت سفارش‌های پیج</div>
+      <div class="footer-links">
+        <a href="https://www.instagram.com/shopyar.io/" target="_blank" rel="noopener">اینستاگرام</a>
+        <a href="https://wa.me/989025453184" target="_blank" rel="noopener">واتساپ</a>
+        <a href="https://shopyar-official.github.io/shopyar/" target="_blank" rel="noopener">نمونه فرم</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.textContent = isOpen ? "✕" : "☰";
+    });
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
+      });
+    });
+  </script>
+</body>
+</html>
