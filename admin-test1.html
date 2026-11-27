@@ -9,6 +9,11 @@
   <style>
     body { font-family: Vazirmatn, sans-serif; }
     .loading { opacity: .6; pointer-events: none; }
+    @media print {
+      body * { visibility: hidden; }
+      #printArea, #printArea * { visibility: visible; }
+      #printArea { position: absolute; left: 0; top: 0; width: 100%; }
+    }
   </style>
 </head>
 <body class="bg-slate-50 min-h-screen p-4 md:p-8">
@@ -201,6 +206,66 @@
   </div>
 </div>
 
+<!-- مودال چاپ فاکتور -->
+<div id="printModal" class="fixed inset-0 bg-slate-900/70 hidden items-center justify-center z-50 p-4">
+  <div class="bg-white w-full max-w-xl rounded-2xl shadow-2xl p-6 md:p-8 max-h-[90vh] overflow-y-auto">
+    <div id="printArea">
+      <div class="text-center border-b border-slate-200 pb-4 mb-4">
+        <h2 class="text-xl font-extrabold text-slate-800">فاکتور فروش - شاپ‌یار</h2>
+        <p class="text-xs text-slate-500 mt-1">رسید رسمی تحویل و ارسال سفارش</p>
+      </div>
+      
+      <div class="grid grid-cols-2 gap-4 text-xs mb-4 bg-slate-50 p-3 rounded-xl">
+        <div>
+          <span class="text-slate-400">شماره سفارش:</span>
+          <strong id="p-orderId" class="block text-slate-800 font-mono mt-0.5"></strong>
+        </div>
+        <div>
+          <span class="text-slate-400">تاریخ ثبت:</span>
+          <strong id="p-date" class="block text-slate-800 mt-0.5"></strong>
+        </div>
+      </div>
+
+      <div class="mb-4 text-xs space-y-1">
+        <p class="text-slate-400 font-medium">مشخصات خریدار:</p>
+        <p class="text-slate-800 font-bold"><span id="p-name"></span> (<span id="p-phone"></span>)</p>
+        <p class="text-slate-600"><span id="p-city"></span>، <span id="p-address"></span></p>
+      </div>
+
+      <table class="w-full text-right text-xs mb-6 border-collapse">
+        <thead>
+          <tr class="border-b border-slate-200 text-slate-400">
+            <th class="py-2">محصول</th>
+            <th class="py-2 text-center">تعداد</th>
+            <th class="py-2 text-left">مبلغ کل</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-b border-slate-100">
+            <td id="p-product" class="py-3 font-bold text-slate-800"></td>
+            <td id="p-quantity" class="py-3 text-center text-slate-600"></td>
+            <td id="p-total" class="py-3 text-left font-bold text-slate-800"></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="text-xs text-slate-500 flex justify-between border-t border-slate-200 pt-3">
+        <span>روش ارسال: <strong id="p-shipping" class="text-slate-700"></strong></span>
+        <span>کد رهگیری: <strong id="p-paymentCode" class="font-mono text-slate-700"></strong></span>
+      </div>
+    </div>
+
+    <div class="flex gap-3 mt-6 pt-4 border-t border-slate-100">
+      <button onclick="window.print()" type="button" class="flex-1 bg-amber-500 hover:bg-amber-600 text-white rounded-xl py-3 text-xs font-bold shadow">
+        🖨️ چاپ فاکتور
+      </button>
+      <button onclick="closePrintModal()" type="button" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl py-3 text-xs font-bold">
+        بستن
+      </button>
+    </div>
+  </div>
+</div>
+
 <script>
   const API_URL = "https://script.google.com/macros/s/AKfycbw1kRoqqVWZXFFVPrVUBsBYa-MyO6ptQHI2ELbeVv4cGJHyX_YnnBRidT3n0nXkU6v6/exec";
 
@@ -302,9 +367,9 @@
   }
 
   async function fetchOrders() {
-    const adminToken = localStorage.getItem("shopyar_admin_token");
+    const token = localStorage.getItem("shopyar_admin_token");
 
-    if (!adminToken) {
+    if (!token) {
       logout();
       return;
     }
@@ -316,7 +381,7 @@
         method: "POST",
         body: JSON.stringify({
           action: "get_orders",
-          token: adminToken
+          token: token
         })
       });
 
@@ -480,6 +545,16 @@
         `;
       }
 
+      // دکمه چاپ فاکتور برای تمام سفارش‌ها (بخصوص تأییدشده به بعد)
+      const printBtnHtml = `
+        <button
+          type="button"
+          class="print-order-btn bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg px-3 py-2 text-xs font-bold shadow-sm transition flex items-center gap-1"
+          data-order-id="${escapeHtml(orderId)}">
+          🖨️ فاکتور
+        </button>
+      `;
+
       return `
         <article class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
           <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-slate-100 pb-4 mb-4">
@@ -498,6 +573,7 @@
                 وضعیت: ${escapeHtml(rawStatus)}
               </span>
 
+              ${printBtnHtml}
               ${actionControlHtml}
             </div>
           </div>
@@ -544,9 +620,9 @@
   }
 
   async function updateStatus(orderId, newStatus) {
-    const adminToken = localStorage.getItem("shopyar_admin_token");
+    const token = localStorage.getItem("shopyar_admin_token");
 
-    if (!adminToken) {
+    if (!token) {
       logout();
       return;
     }
@@ -556,7 +632,7 @@
         method: "POST",
         body: JSON.stringify({
           action: "update_status",
-          token: adminToken,
+          token: token,
           orderId: orderId,
           status: newStatus
         })
@@ -573,6 +649,32 @@
       alert(err.message);
       fetchOrders();
     }
+  }
+
+  // مدیریت چاپ فاکتور
+  function openPrintModal(orderId) {
+    const order = allOrders.find(o => getOrderId(o) === orderId);
+    if (!order) return;
+
+    document.getElementById("p-orderId").textContent = orderId;
+    document.getElementById("p-date").textContent = order.date || "---";
+    document.getElementById("p-name").textContent = order.name || "---";
+    document.getElementById("p-phone").textContent = order.phone || "---";
+    document.getElementById("p-city").textContent = order.city || "---";
+    document.getElementById("p-address").textContent = order.address || "---";
+    document.getElementById("p-product").textContent = order.product || "---";
+    document.getElementById("p-quantity").textContent = order.quantity || "1";
+    document.getElementById("p-total").textContent = order.totalAmount ? Number(order.totalAmount).toLocaleString("fa-IR") + " تومان" : "---";
+    document.getElementById("p-shipping").textContent = order.shippingMethod || "---";
+    document.getElementById("p-paymentCode").textContent = order.paymentCode || "---";
+
+    document.getElementById("printModal").classList.remove("hidden");
+    document.getElementById("printModal").classList.add("flex");
+  }
+
+  function closePrintModal() {
+    document.getElementById("printModal").classList.add("hidden");
+    document.getElementById("printModal").classList.remove("flex");
   }
 
   const credentialsModal = document.getElementById("credentialsModal");
@@ -618,13 +720,13 @@
   credentialsForm.addEventListener("submit", async event => {
     event.preventDefault();
 
-    const adminToken = localStorage.getItem("shopyar_admin_token");
+    const token = localStorage.getItem("shopyar_admin_token");
     const currentPassword = document.getElementById("currentPassword").value;
     const newUsername = document.getElementById("newUsername").value.trim();
     const newPassword = document.getElementById("newPassword").value;
     const repeatPassword = document.getElementById("repeatPassword").value;
 
-    if (!adminToken) {
+    if (!token) {
       logout();
       return;
     }
@@ -651,7 +753,7 @@
         method: "POST",
         body: JSON.stringify({
           action: "change_credentials",
-          token: adminToken,
+          token: token,
           currentPassword: currentPassword,
           newUsername: newUsername,
           newPassword: newPassword
@@ -695,6 +797,11 @@
       setFilter(btn.dataset.filter);
     }
 
+    const printBtn = e.target.closest(".print-order-btn");
+    if (printBtn) {
+      openPrintModal(printBtn.dataset.orderId);
+    }
+
     const confirmBtn = e.target.closest(".confirm-order-btn");
 
     if (confirmBtn) {
@@ -729,9 +836,9 @@
     .addEventListener("click", fetchOrders);
 
   window.addEventListener("DOMContentLoaded", () => {
-    const adminToken = localStorage.getItem("shopyar_admin_token");
+    const token = localStorage.getItem("shopyar_admin_token");
 
-    if (adminToken) {
+    if (token) {
       document.getElementById("loginOverlay").classList.add("hidden");
       document.getElementById("adminMain").classList.remove("hidden");
       fetchOrders();
