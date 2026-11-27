@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#fffaf3">
-  <meta name="description" content="شاپ‌یار؛ راهی ساده برای دریافت و مدیریت سفارش‌های پیج شما.">
-  <title>شاپ‌یار | مدیریت سفارش‌های پیج</title>
+  <meta name="description" content="شاپ‌یار؛ پلتفرم جامع ثبت و مدیریت سفارش‌های پیج‌های اینستاگرامی با درگاه پرداخت، پیامک و محاسبه‌گر ارسال.">
+  <title>شاپ‌یار | سیستم هوشمند ثبت و مدیریت سفارش‌های پیج</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,7 +24,6 @@
     }
 
     * { box-sizing: border-box; }
-
     html { scroll-behavior: smooth; }
 
     body {
@@ -174,9 +173,9 @@
 
     h1 {
       margin: 20px 0 16px;
-      font-size: clamp(36px, 5vw, 58px);
+      font-size: clamp(34px, 4.5vw, 54px);
       line-height: 1.35;
-      letter-spacing: -1.8px;
+      letter-spacing: -1.5px;
     }
 
     h1 span { color: var(--orange); }
@@ -218,7 +217,7 @@
     .phone {
       position: relative;
       z-index: 1;
-      width: 245px;
+      width: 255px;
       padding: 12px;
       border-radius: 34px;
       background: #202b3d;
@@ -227,7 +226,7 @@
     }
 
     .phone-screen {
-      min-height: 420px;
+      min-height: 430px;
       padding: 18px 15px;
       background: #fff;
       border-radius: 25px;
@@ -257,12 +256,12 @@
     .form-subtitle {
       color: var(--muted);
       font-size: 11px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .fake-field {
-      margin-bottom: 10px;
-      padding: 9px 10px;
+      margin-bottom: 8px;
+      padding: 8px 10px;
       border: 1px solid #e9edf2;
       border-radius: 10px;
       color: #98a1ae;
@@ -270,12 +269,12 @@
     }
 
     .fake-submit {
-      margin-top: 14px;
+      margin-top: 10px;
       text-align: center;
       color: white;
       background: var(--orange);
       border-radius: 10px;
-      padding: 9px;
+      padding: 8px;
       font-size: 11px;
       font-weight: 800;
     }
@@ -290,21 +289,13 @@
       box-shadow: var(--shadow);
     }
 
-    .floating-card strong {
-      display: block;
-      font-size: 13px;
-    }
+    .floating-card strong { display: block; font-size: 13px; }
+    .floating-card small { color: var(--muted); font-size: 11px; }
 
-    .floating-card small {
-      color: var(--muted);
-      font-size: 11px;
-    }
-
-    .float-one { top: 54px; right: 4px; }
-    .float-two { bottom: 45px; left: 0; }
+    .float-one { top: 40px; right: 0; }
+    .float-two { bottom: 35px; left: 0; }
 
     .section { padding: 78px 0; }
-
     .section-white { background: white; }
 
     .section-heading {
@@ -319,23 +310,26 @@
       line-height: 1.45;
     }
 
-    .section-heading p {
-      margin: 0;
-      color: var(--muted);
-    }
+    .section-heading p { margin: 0; color: var(--muted); }
 
     .features {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
+      gap: 20px;
     }
 
     .feature-card {
-      padding: 25px;
+      padding: 26px;
       border: 1px solid var(--line);
       border-radius: 22px;
       background: #fff;
       box-shadow: 0 10px 30px rgba(23, 36, 58, .035);
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 15px 35px rgba(244, 119, 53, .1);
     }
 
     .feature-icon {
@@ -350,22 +344,13 @@
       margin-bottom: 14px;
     }
 
-    .feature-card h3 {
-      font-size: 17px;
-      margin: 0 0 7px;
-    }
-
-    .feature-card p {
-      color: var(--muted);
-      font-size: 14px;
-      margin: 0;
-    }
+    .feature-card h3 { font-size: 17px; margin: 0 0 7px; }
+    .feature-card p { color: var(--muted); font-size: 14px; margin: 0; }
 
     .steps {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 22px;
-      counter-reset: step;
     }
 
     .step {
@@ -405,16 +390,8 @@
       padding: 17px 20px;
     }
 
-    summary {
-      cursor: pointer;
-      font-weight: 800;
-    }
-
-    details p {
-      color: var(--muted);
-      margin: 12px 0 0;
-      font-size: 14px;
-    }
+    summary { cursor: pointer; font-weight: 800; }
+    details p { color: var(--muted); margin: 12px 0 0; font-size: 14px; }
 
     .cta-box {
       display: flex;
@@ -441,7 +418,6 @@
     }
 
     .cta-box > * { position: relative; z-index: 1; }
-
     .cta-box h2 { margin: 0 0 6px; font-size: 27px; }
     .cta-box p { margin: 0; color: #c7cfdb; }
 
@@ -518,7 +494,7 @@
       <button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو" aria-expanded="false">☰</button>
 
       <nav class="nav-links" id="navLinks">
-        <a href="#features">امکانات</a>
+        <a href="#features">امکانات حرفه‌ای</a>
         <a href="#how">نحوه شروع</a>
         <a href="#faq">سوالات متداول</a>
         <a href="#contact">ارتباط با ما</a>
@@ -534,29 +510,28 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <span class="eyebrow">✦ سفارش‌های پیج، مرتب‌تر از همیشه</span>
-          <h1>سفارش‌های پیجت رو<br><span>ساده‌تر مدیریت کن</span></h1>
+          <span class="eyebrow">✦ سیستم جامع فروش و مدیریت سفارشات</span>
+          <h1>فروشگاه اینستاگرام‌ت رو<br><span>حرفه‌ای و اتوماتیک کن</span></h1>
           <p class="hero-copy">
-            شاپ‌یار کمک می‌کند مشتری اطلاعات سفارش را از طریق فرم ثبت کند
-            و شما سفارش‌ها را در پنل مدیریت پیگیری کنید.
+            شاپ‌یار فراتر از یک فرم ساده است؛ با اتصال به درگاه پرداخت آنلاین، پیامک خودکار وضعیت سفارش، مدیریت انبار و محاسبه‌گر هزینه ارسال، پیج شما را به یک فروشگاه تمام‌عیار تبدیل می‌کند.
           </p>
 
           <div class="hero-actions">
             <a class="button button-primary" href="https://wa.me/989025453184" target="_blank" rel="noopener">
-              برای سفارش پیام بده
+              درخواست مشاوره و راه‌اندازی
             </a>
             <a class="button button-light" href="https://shopyar-official.github.io/shopyar/" target="_blank" rel="noopener">
-              دیدن نمونه فرم
+              دیدن نمونه فرم زنده
             </a>
           </div>
-          <div class="mini-note">نمونهٔ فرم برای مشاهده است؛ برای راه‌اندازی متناسب با پیج خودت پیام بده.</div>
+          <div class="mini-note">ارائه پلن‌های مختلف متناسب با بودجه و نیاز فروشگاه شما</div>
         </div>
 
-        <div class="visual" aria-label="پیش‌نمایش فرم سفارش">
+        <div class="visual" aria-label="پیش‌نمایش شاپ‌یار">
           <div class="glow"></div>
           <div class="floating-card float-one">
-            <strong>ثبت اطلاعات سفارش</strong>
-            <small>فرم ساده برای مشتری</small>
+            <strong>💳 درگاه پرداخت آنلاین</strong>
+            <small>تسویه آنی و مطمئن</small>
           </div>
 
           <div class="phone">
@@ -566,20 +541,18 @@
                 <span>● ● ●</span>
               </div>
               <div class="phone-brand">شاپ‌یار</div>
-              <div class="form-title">ثبت سفارش</div>
-              <div class="form-subtitle">لطفاً اطلاعات سفارش را وارد کنید</div>
-              <div class="fake-field">نام و نام خانوادگی</div>
-              <div class="fake-field">شماره موبایل</div>
-              <div class="fake-field">شهر</div>
-              <div class="fake-field">آدرس پستی</div>
-              <div class="fake-field">محصول موردنظر</div>
-              <div class="fake-submit">ثبت سفارش</div>
+              <div class="form-title">ثبت سفارش سریع</div>
+              <div class="form-subtitle">اطلاعات گیرنده و محصول</div>
+              <div class="fake-field">نام و شماره تماس</div>
+              <div class="fake-field">انتخاب شهر و هزینه ارسال</div>
+              <div class="fake-field">آدرس پستی + کد پستی</div>
+              <div class="fake-submit">پرداخت و ثبت نهایی</div>
             </div>
           </div>
 
           <div class="floating-card float-two">
-            <strong>پیگیری منظم‌تر</strong>
-            <small>اطلاعات در پنل مدیریت</small>
+            <strong>💬 پیامک خودکار وضعیت</strong>
+            <small>ارسال کد رهگیری به مشتری</small>
           </div>
         </div>
       </div>
@@ -588,25 +561,40 @@
     <section class="section section-white" id="features">
       <div class="container">
         <div class="section-heading">
-          <h2>یک مسیر مرتب برای سفارش‌ها</h2>
-          <p>فرم سفارش و پنل مدیریت کمک می‌کنند اطلاعات مشتری‌ها را منظم‌تر دریافت و بررسی کنید.</p>
+          <h2>امکانات پیشرفته برای شاپ‌های حرفه‌ای</h2>
+          <p>با ارتقای سیستم به نسخه‌های پیشرفته‌تر، فروشگاه خود را مجهز به ابزارهای مدرن کنید.</p>
         </div>
 
         <div class="features">
           <article class="feature-card">
-            <div class="feature-icon">📝</div>
-            <h3>فرم اختصاصی سفارش</h3>
-            <p>مشتری اطلاعات لازم برای سفارش را در فرم وارد می‌کند و برای ثبت سفارش پیام می‌دهد.</p>
+            <div class="feature-icon">💳</div>
+            <h3>درگاه پرداخت آنلاین</h3>
+            <p>اتصال مستقیم به درگاه پرداخت معتبر؛ مشتری همان لحظه خرید پول را واریز می‌کند و نیازی به ارسال فیش نیست.</p>
           </article>
           <article class="feature-card">
-            <div class="feature-icon">📋</div>
-            <h3>مدیریت سفارش‌ها</h3>
-            <p>اطلاعات سفارش‌ها را در پنل مدیریت مشاهده و پیگیری کنید.</p>
+            <div class="feature-icon">💬</div>
+            <h3>پیامک خودکار وضعیت</h3>
+            <p>ارسال پیامک خودکار به مشتری به محض ثبت سفارش یا تغییر وضعیت مرسوله (ارسال شد، آماده‌سازی و...).</p>
           </article>
           <article class="feature-card">
-            <div class="feature-icon">🔎</div>
-            <h3>پیگیری راحت‌تر</h3>
-            <p>جزئیات ثبت‌شده را یک‌جا ببینید تا بررسی سفارش‌ها ساده‌تر شود.</p>
+            <div class="feature-icon">📦</div>
+            <h3>مدیریت انبار و موجودی</h3>
+            <p>با اتمام موجودی هر محصول، فرم به صورت خودکار قفل می‌شود تا سفارش اضافه ثبت نشود.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">🚚</div>
+            <h3>محاسبه‌گر هزینه ارسال</h3>
+            <p>محاسبه خودکار هزینه پست یا پیک بر اساس شهر مقصد و اضافه شدن آن به فاکتور نهایی.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>پنل مدیریت حرفه‌ای</h3>
+            <p>مشاهده تمام سفارش‌ها در یک نگاه، جستجو بر اساس نام یا کد سفارش و تغییر وضعیت‌ها با یک کلیک.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">🎨</div>
+            <h3>شخصی‌سازی کامل</h3>
+            <p>هماهنگ‌سازی رنگ‌ها، لوگو و اطلاعات فرم دقیقاً مطابق با هویت بصری پیج اینستاگرام شما.</p>
           </article>
         </div>
       </div>
@@ -615,25 +603,25 @@
     <section class="section" id="how">
       <div class="container">
         <div class="section-heading">
-          <h2>شروع همکاری در چند قدم</h2>
-          <p>برای دریافت اطلاعات و هماهنگی راه‌اندازی، از طریق یکی از راه‌های ارتباطی پیام بده.</p>
+          <h2>مراحل پیاده‌سازی شاپ‌یار روی پیج شما</h2>
+          <p>خیلی سریع و بدون نیاز به دانش فنی، سیستم اختصاصی خود را تحویل بگیرید.</p>
         </div>
 
         <div class="steps">
           <article class="step">
             <span class="step-number">۱</span>
-            <h3>پیام بده</h3>
-            <p>از طریق واتساپ یا اینستاگرام با شاپ‌یار ارتباط بگیر.</p>
+            <h3>انتخاب پلن و نیازسنجی</h3>
+            <p>مشخص می‌کنید چه امکاناتی (درگاه، پیامک، محاسبه‌گر ارسال) برای پیج شما لازم است.</p>
           </article>
           <article class="step">
             <span class="step-number">۲</span>
-            <h3>نیازت را بگو</h3>
-            <p>نوع محصولات و اطلاعاتی را که می‌خواهی از مشتری بگیری توضیح بده.</p>
+            <h3>تنظیمات اختصاصی</h3>
+            <p>لیست محصولات، قیمت‌ها و اطلاعات شما روی سیستم و پایگاه داده پیاده‌سازی می‌شود.</p>
           </article>
           <article class="step">
             <span class="step-number">۳</span>
-            <h3>نمونه را بررسی کن</h3>
-            <p>نمونه فرم را ببین و برای جزئیات و راه‌اندازی هماهنگ کن.</p>
+            <h3>تحویل لینک و شروع فروش</h3>
+            <p>لینک اختصاصی ثبت سفارش را در بیو اینستاگرام قرار می‌دهید و فروش راحت را تجربه می‌کنید.</p>
           </article>
         </div>
       </div>
@@ -647,16 +635,16 @@
 
         <div class="faq">
           <details>
-            <summary>چطور برای راه‌اندازی سفارش بدهم؟</summary>
-            <p>روی دکمهٔ واتساپ یا اینستاگرام بزن و پیام بده تا دربارهٔ نیاز پیجت هماهنگ کنیم.</p>
+            <summary>چطور می‌توانم سیستم را برای پیج خودم سفارش دهم؟</summary>
+            <p>از طریق دکمه واتساپ یا اینستاگرام پیام بدهید تا نوع محصولات و امکانات مدنظرتان را بررسی کنیم.</p>
           </details>
           <details>
-            <summary>نمونه فرم را از کجا ببینم؟</summary>
-            <p>از دکمهٔ «دیدن نمونه فرم» در همین صفحه استفاده کن. این لینک برای مشاهدهٔ نمونه است.</p>
+            <summary>آیا راه‌اندازی و استفاده از پنل مدیریت سخت است؟</summary>
+            <p>خیر! پنل مدیریت بسیار ساده و فارسی طراحی شده و روی موبایل و کامپیوتر به راحتی قابل استفاده است.</p>
           </details>
           <details>
-            <summary>آیا فرم برای پیج من قابل تنظیم است؟</summary>
-            <p>برای بررسی جزئیات و نیازهای پیجت، از طریق واتساپ یا اینستاگرام پیام بده.</p>
+            <summary>تفاوت پلن‌های پایه و پیشرفته چیست؟</summary>
+            <p>پلن پایه شامل فرم ثبت سفارش و پنل مدیریت است؛ در پلن‌های پیشرفته امکاناتی مثل درگاه پرداخت آنلاین، پیامک خودکار و محاسبه‌گر ارسال اضافه می‌شود.</p>
           </details>
         </div>
       </div>
@@ -666,8 +654,8 @@
       <div class="container">
         <div class="cta-box">
           <div>
-            <h2>می‌خوای سفارش‌های پیجت مرتب‌تر بشن؟</h2>
-            <p>برای دریافت اطلاعات و ثبت سفارش، همین حالا پیام بده.</p>
+            <h2>آماده‌اید فروش پیج‌تان را حرفه‌ای کنید؟</h2>
+            <p>برای دریافت مشاوره رایگان و استعلام قیمت، همین حالا پیام بدهید.</p>
           </div>
           <div class="cta-actions">
             <a class="button button-primary" href="https://wa.me/989025453184" target="_blank" rel="noopener">
@@ -684,7 +672,7 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <div>© شاپ‌یار — همراه مدیریت سفارش‌های پیج</div>
+      <div>© شاپ‌یار — پلتفرم هوشمند مدیریت سفارش‌های اینستاگرام</div>
       <div class="footer-links">
         <a href="https://www.instagram.com/shopyar.io/" target="_blank" rel="noopener">اینستاگرام</a>
         <a href="https://wa.me/989025453184" target="_blank" rel="noopener">واتساپ</a>
